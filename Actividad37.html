@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivial</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #72EDF2 10%, #5151E5 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        main {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .question-container h2 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 20px;
+        }
+
+        .options-list li {
+            margin: 10px 0;
+            text-align: left;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            padding: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .options-list li:hover {
+            background-color: #e0e0e0;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        #feedback {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Trivial</h1>
+    </header>
+    <main>
+        <section class="question-container">
+            <h2>¿Cuánto es 2 + 2?</h2>
+            <ul class="options-list">
+                <li><input type="radio" name="question1" value="opcion1"> 2</li>
+                <li><input type="radio" name="question1" value="opcion2"> 4</li>
+                <li><input type="radio" name="question1" value="opcion3"> 1</li>
+                <li><input type="radio" name="question1" value="opcion4"> 9</li>
+            </ul>
+            <button id="submit" onclick="checkAnswer()">Enviar Respuesta</button>
+            <p id="feedback"></p>
+        </section>
+    </main>
+
+    <script>
+        function checkAnswer() {
+            const selectedOption = document.querySelector('input[name="question1"]:checked');
+            const feedback = document.getElementById('feedback');
+
+            if (selectedOption) {
+                if (selectedOption.value === 'opcion2') {
+                    feedback.textContent = '¡Correcto!';
+                    feedback.style.color = 'green';
+                } else {
+                    feedback.textContent = 'Incorrecto. Inténtalo de nuevo.';
+                    feedback.style.color = 'red';
+                }
+            } else {
+                feedback.textContent = 'Por favor, selecciona una opción.';
+                feedback.style.color = 'orange';
+            }
+        }
+    </script>
+</body>
+</html>
